@@ -97,6 +97,9 @@ configurations {
   compileClasspath {
     resolutionStrategy.activateDependencyLocking()
   }
+  runtimeClasspath {
+    resolutionStrategy.activateDependencyLocking()
+  }
 }
 
 tasks.compileJava {
