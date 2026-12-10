@@ -22,6 +22,11 @@ java {
   }
 }
 
+tasks.withType<JavaCompile>().configureEach {
+  options.encoding = "UTF-8"
+  options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xmaxwarns", "-1", "-Xlint:deprecation"))
+}
+
 configurations {
   compileOnly {
     extendsFrom(configurations.annotationProcessor.get())
@@ -97,6 +102,9 @@ configurations {
   compileClasspath {
     resolutionStrategy.activateDependencyLocking()
   }
+  runtimeClasspath {
+    resolutionStrategy.activateDependencyLocking()
+  }
 }
 
 tasks.compileJava {
@@ -140,6 +148,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.anpr.C030.controller.generated")
   modelPackage.set("it.gov.pagopa.payhub.anpr.C030.model.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
@@ -161,6 +171,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.anpr.C003.controller.generated")
   modelPackage.set("it.gov.pagopa.payhub.anpr.C003.model.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
@@ -182,6 +194,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.sil.actualization.controller.legacy.generated")
   modelPackage.set("it.gov.pagopa.payhub.sil.actualization.model.legacy.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
@@ -203,6 +217,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.sil.notification.controller.legacy.generated")
   modelPackage.set("it.gov.pagopa.payhub.sil.notification.model.legacy.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
@@ -224,6 +240,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.cie.controller.generated")
   modelPackage.set("it.gov.pagopa.payhub.cie.model.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
@@ -246,6 +264,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.cie.mockconfiguration.controller.generated")
   modelPackage.set("it.gov.pagopa.payhub.cie.mockconfiguration.model.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
@@ -267,6 +287,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
   apiPackage.set("it.gov.pagopa.payhub.mypay.mydictionary.controller.generated")
   modelPackage.set("it.gov.pagopa.payhub.mypay.mydictionary.model.generated")
   configOptions.set(mapOf(
+    "generateJsonIncludeAnnotations" to "true",
+    "generateJsonSetterNullsAnnotations" to "false",
     "dateLibrary" to "java8",
     "requestMappingMode" to "api_interface",
     "useSpringBoot3" to "true",
