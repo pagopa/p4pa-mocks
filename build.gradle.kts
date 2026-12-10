@@ -102,6 +102,9 @@ configurations {
   compileClasspath {
     resolutionStrategy.activateDependencyLocking()
   }
+  runtimeClasspath {
+    resolutionStrategy.activateDependencyLocking()
+  }
 }
 
 tasks.compileJava {
@@ -323,7 +326,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
     "generateConstructorWithAllArgs" to "true",
     "generatedConstructorWithRequiredArgs" to "true",
     "enumPropertyNaming" to "original",
-    "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
+    "additionalModelTypeAnnotations" to "@lombok.experimental.SuperBuilder(toBuilder = true)"
   ))
   library.set("resttemplate")
 }
